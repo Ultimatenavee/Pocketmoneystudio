@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket Money Studio · เห็นเงินชัด จัดการง่าย</title>
+<meta name="description" content="แอปจดรายรับรายจ่ายที่มีน้อง Pocket และเมืองเล็ก ๆ เป็นเพื่อนดูแลการเงิน พิมพ์ว่าจ่ายอะไรไป แล้วให้น้อง Pocket ช่วยจัดรายการให้">
+<meta name="theme-color" content="#fff8ea">
+<meta property="og:title" content="Pocket Money Studio · เห็นเงินชัด จัดการง่าย">
+<meta property="og:description" content="พิมพ์ว่าจ่ายอะไรไป แล้วให้น้อง Pocket ช่วยจัดรายการให้">
+<meta property="og:type" content="website">
+<meta property="og:image" content="video/pocket-launch-poster.webp">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/prompt-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/prompt-thai-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Pocket Money Studio หน้าแรก">
+    <img src="assets/app-icon.webp" width="36" height="36" alt="">
+    <span><b>Pocket</b><small>MONEY STUDIO</small></span>
+  </a>
+  <nav aria-label="เมนูหลัก">
+    <a href="#try">ลองจด</a>
+    <a href="#features">ทำอะไรได้</a>
+    <a href="#how-to">วิธีใช้</a>
+    <a href="#download" class="nav-cta">ดาวน์โหลด</a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- 1. Hero -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-scene" aria-hidden="true">
+    <img id="town" alt="" width="1536" height="1024" decoding="async" fetchpriority="high">
+    <script>
+      // Pick the town scene from the viewer's local hour; only that one file is requested.
+      (function(){
+        var q=new URLSearchParams(location.search).get('scene');
+        var h=new Date().getHours();
+        var s=/^(morning|midday|evening|night)$/.test(q||'')?q:(h>=5&&h<10?'morning':h>=10&&h<16?'midday':h>=16&&h<19?'evening':'night');
+        var file={morning:'town-morning',midday:'town-midday',evening:'town-districts',night:'town-night'}[s];
+        document.documentElement.dataset.scene=s;
+        var img=document.getElementById('town');
+        img.src='assets/city/'+file+'.webp';
+        // Moving town (rendered in Unity, 12 s seamless loop). The still painting stays underneath
+        // and is all that shows with reduced motion, data saver, or if the clip cannot play.
+        var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var save=navigator.connection&&navigator.connection.saveData;
+        if(!calm&&!save){
+          var v=document.createElement('video');
+          v.className='town-video';v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;
+          v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+          v.preload='auto';v.poster=img.src;v.src='video/town/'+file+'.mp4';
+          v.addEventListener('playing',function(){v.classList.add('on');},{once:true});
+          img.after(v);
+          var p=v.play();if(p&&p.catch)p.catch(function(){});
+        }
+      })();
+    </script>
+    <noscript><img src="assets/city/town-midday.webp" alt="" width="1536" height="1024"></noscript>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy sheet">
+      <p class="eyebrow"><span id="greet">เมืองของ Pocket</span></p>
+      <h1 id="hero-title"><span class="nw">เห็นเงินชัด</span> <span class="nw">จัดการง่าย</span></h1>
+      <p class="lede"><span class="nw">พิมพ์ว่าจ่ายอะไรไป</span> <span class="nw">แล้วให้น้อง Pocket</span> <span class="nw">ช่วยจัดรายการให้</span></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/th/app/pocket-money-studio/id6828222041" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></svg>
+          <span class="nw">ดาวน์โหลดบน App Store</span>
+        </a>
+        <a class="btn btn-ghost" href="#how-to" data-howto>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.5v7l6-3.5z"/></svg>
+          <span>ดูวิธีใช้</span>
+        </a>
+      </div>
+      <p class="fineprint"><span class="nw">iPhone และ iPad</span> · <span class="nw">ใช้ฟรี มีการซื้อภายในแอป</span> · <a href="#android">Android กำลังทดสอบ</a></p>
+    </div>
+
+    <figure class="hero-phone">
+      <div class="phone"><img src="assets/shots/hero-app.webp" width="780" height="1688" alt="หน้าวันนี้ในแอป Pocket แสดงเมืองของ Pocket ยอดเงินคงเหลือ 10,000 บาท และรายการค่าน้ำและค่าไฟ 1,850 บาท" decoding="async"></div>
+      <figcaption>ภาพจากแอปจริง · ข้อมูลตัวอย่าง</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. Try -->
+<section class="band" id="try" aria-labelledby="try-title">
+  <div class="wrap two-col">
+    <div class="section-head">
+      <p class="eyebrow">ลองจดหนึ่งครั้ง</p>
+      <h2 id="try-title"><span class="nw">จดเหมือนพิมพ์แชต</span> <span class="nw">Pocket แยกให้</span></h2>
+      <p>พิมพ์ชื่อกับยอดเงินต่อกันได้เลย น้อง Pocket จะแยกเป็นรายการพร้อมหมวดหมู่ให้คุณตรวจก่อนบันทึก</p>
+      <ul class="ticks">
+        <li>ข้อมูลตัวอย่าง ทดลองได้โดยไม่ต้องสมัครบัญชี</li>
+        <li>ตัวอย่างนี้ทำงานในเบราว์เซอร์ ไม่บันทึกและไม่ส่งข้อความไปที่ใด</li>
+        <li>ในแอป คุณแก้ชื่อ ยอด หมวดหมู่ และวันที่ได้ก่อนกดยืนยันทุกครั้ง</li>
+      </ul>
+    </div>
+
+    <div class="chat sheet" aria-label="ตัวอย่างการจดแบบแชต">
+      <div class="chat-head">
+        <img src="assets/items/conductor-happy.webp" width="46" height="51" alt="">
+        <div><b>น้อง Pocket</b><small>เพื่อนช่วยจดเรื่องเงิน</small></div>
+        <span class="sample-tag">ข้อมูลตัวอย่าง</span>
+      </div>
+      <div class="chat-log" id="chat-log" aria-live="polite">
+        <div class="msg bot"><p>สวัสดี วันนี้จ่ายอะไรไปบ้าง? พิมพ์ชื่อกับยอดมาได้เลย เดี๋ยวช่วยแยกรายการให้ตรวจนะ</p></div>
+      </div>
+      <form class="chat-input" id="chat-form">
+        <label class="sr" for="chat-text">ข้อความถึงน้อง Pocket</label>
+        <input id="chat-text" name="text" value="กาแฟ50 เดินทาง 60" autocomplete="off" enterkeyhint="send" maxlength="120">
+        <button class="btn btn-primary" type="submit"><span class="nw">ลองแยกรายการ</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Features -->
+<section class="band band-soft" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">ดูจากหน้าจอจริง</p>
+      <h2 id="features-title"><span class="nw">สามเรื่องที่ Pocket</span> <span class="nw">ช่วยให้เห็นทันที</span></h2>
+      <p class="muted">ทุกภาพมาจากบัญชีตัวอย่างชุดเดียวกัน: เงินในกระเป๋า 10,000 บาท บิลค้างจ่าย 2 รายการ รวม 2,449 บาท</p>
+    </div>
+    <div class="features">
+      <article class="feature sheet">
+        <div class="shot"><img src="assets/shots/f-daily.webp" width="780" height="1180" loading="lazy" decoding="async" alt="การ์ดวันนี้ใช้ได้ 651.70 บาทต่อวัน เงินแบ่งใช้ 19,551 บาท ค้างจ่าย 2,449 บาท เงินออม 3,000 บาท"></div>
+        <h3>วันนี้ใช้ได้อีกเท่าไร</h3>
+        <p>ใส่เงินเดือน กันเงินออมกับบิลไว้ก่อน แล้ว Pocket แบ่งที่เหลือเป็นยอดต่อวันจนถึงวันก่อนเงินเดือนรอบหน้า</p>
+        <p class="math"><span class="nw">25,000 − 3,000 − 2,449</span> <span class="nw">= 19,551 บาท</span><br><span class="nw">÷ 30 วัน ≈ <b>651.70 บาท/วัน</b></span></p>
+      </article>
+      <article class="feature sheet">
+        <div class="shot"><img src="assets/shots/f-wallet.webp" width="780" height="1250" loading="lazy" decoding="async" alt="การ์ดเงินคงเหลือล่าสุด 10,000 บาท แยกเป็นกระเป๋าธนาคาร 8,000 บาท และกระเป๋าเงินสด 2,000 บาท"></div>
+        <h3>แยกเงินธนาคารกับเงินสด</h3>
+        <p>ตั้งยอดจริงของแต่ละกระเป๋าครั้งเดียว รายการที่จดต่อจากนั้นจะหักจากกระเป๋าที่เลือก เห็นทั้งยอดรวมและยอดแยก</p>
+        <p class="math"><span class="nw">ธนาคาร 8,000 + เงินสด 2,000</span> <span class="nw">= <b>10,000 บาท</b></span></p>
+      </article>
+      <article class="feature sheet">
+        <div class="shot"><img src="assets/shots/f-bills.webp" width="780" height="890" loading="lazy" decoding="async" alt="รายการค้างจ่ายทั้งหมด 2 รายการ 2,449 บาท: ค่าน้ำและค่าไฟ 1,850 บาท ครบกำหนด 25 พฤศจิกายน และอินเทอร์เน็ตบ้าน 599 บาท ครบกำหนด 28 พฤศจิกายน"></div>
+        <h3>เช็กบิลที่กำลังจะถึง</h3>
+        <p>บิลที่ยังไม่จ่ายอยู่รวมในที่เดียวพร้อมวันครบกำหนด และถูกกันไว้ในแผนรายวันก่อน จะได้ไม่ใช้เงินส่วนนั้นเพลิน</p>
+        <p class="math"><span class="nw">1,850 + 599</span> <span class="nw">= <b>2,449 บาท</b></span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Videos -->
+<section class="band" id="how-to" aria-labelledby="howto-title" tabindex="-1">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">วิดีโอแนะนำและสอนใช้งาน</p>
+      <h2 id="howto-title"><span class="nw">ดูวิธีใช้</span> <span class="nw">ก่อนเริ่มจด</span></h2>
+    </div>
+    <div id="video-list" class="videos"></div>
+  </div>
+</section>
+
+<!-- 5. Download -->
+<section class="band band-soft" id="download" aria-labelledby="download-title">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">ดาวน์โหลด</p>
+      <h2 id="download-title"><span class="nw">พา Pocket</span> <span class="nw">ไปอยู่ในกระเป๋า</span></h2>
+    </div>
+    <div class="stores">
+      <article class="store sheet">
+        <img class="store-icon" src="assets/app-icon.webp" width="72" height="72" alt="ไอคอนแอป Pocket Money Studio">
+        <h3>iPhone และ iPad</h3>
+        <p>ใช้ฟรี มีการซื้อภายในแอป · iOS / iPadOS 17 ขึ้นไป · สำหรับผู้มีอายุ 20 ปีขึ้นไป</p>
+        <a class="btn btn-primary" href="https://apps.apple.com/th/app/pocket-money-studio/id6828222041" rel="noopener"><span class="nw">ดาวน์โหลดบน App Store</span></a>
+      </article>
+      <article class="store sheet" id="android">
+        <img class="store-icon" src="assets/items/tram.webp" width="72" height="67" alt="">
+        <h3>Android · Closed testing</h3>
+        <p>รุ่น Android ยังอยู่ในช่วงทดสอบแบบปิด ยังไม่เปิดให้ดาวน์โหลดทั่วไปบน Google Play</p>
+        <ul class="ticks small">
+          <li>เปิดเฉพาะผู้ทดสอบในประเทศไทยที่ทีมเพิ่มอีเมล Google ไว้แล้ว</li>
+          <li>เปิดลิงก์ด้วยบัญชี Google เดียวกับที่ลงทะเบียน แล้วกดเข้าร่วมการทดสอบ</li>
+          <li>รุ่นทดสอบใช้ระบบทดสอบแยก ข้อมูลไม่เชื่อมกับบัญชีที่ใช้บน iPhone และ iPad</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.naveebenz.pocket" rel="noopener"><span class="nw">เข้าร่วมทดสอบ Android</span></a>
+        <p class="fineprint">ยังไม่มีชื่อในรายชื่อผู้ทดสอบ? <a href="mailto:pocketmoneystudiolab@gmail.com?subject=%E0%B8%82%E0%B8%AD%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A3%E0%B9%88%E0%B8%A7%E0%B8%A1%E0%B8%97%E0%B8%94%E0%B8%AA%E0%B8%AD%E0%B8%9A%20Pocket%20Android">ส่งอีเมลขอเข้าร่วม</a></p>
+      </article>
+    </div>
+    <div class="collect" aria-hidden="true">
+      <img src="assets/items/coffee.webp" width="64" height="64" alt="" loading="lazy">
+      <img src="assets/items/books.webp" width="64" height="64" alt="" loading="lazy">
+      <img src="assets/items/globe.webp" width="64" height="64" alt="" loading="lazy">
+      <img src="assets/items/flower.webp" width="64" height="64" alt="" loading="lazy">
+      <img src="assets/items/star.webp" width="64" height="64" alt="" loading="lazy">
+      <img src="assets/items/savings.webp" width="52" height="64" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#top"><img src="assets/app-icon.webp" width="32" height="32" alt=""><span><b>Pocket</b><small>MONEY STUDIO</small></span></a>
+      <p class="muted">Pocket ไม่เชื่อมบัญชีธนาคารเพื่อดึงยอดอัตโนมัติ และไม่โอนเงินจริง ตรวจข้อมูลทุกครั้งก่อนบันทึก</p>
+      <p class="muted">ให้บริการโดย Navee Vainavee</p>
+    </div>
+    <div>
+      <h3>ติดต่อ</h3>
+      <p><a href="mailto:pocketmoneystudiolab@gmail.com">pocketmoneystudiolab@gmail.com</a></p>
+      <p class="muted small">อย่าส่งรหัสผ่าน OTP หรือรูปบัตรประชาชนทางอีเมล</p>
+    </div>
+    <div>
+      <h3>นโยบายและบัญชี</h3>
+      <ul class="links">
+        <li><a href="privacy-th.html">นโยบายคุ้มครองข้อมูลส่วนบุคคล</a> · <a href="privacy-en.html" lang="en">Privacy policy</a></li>
+        <li><a href="terms-th.html">ข้อกำหนดการใช้บริการ</a> · <a href="terms-en.html" lang="en">Terms</a></li>
+        <li><a href="delete-account.html">ขอลบบัญชีและข้อมูล</a></li>
+        <li><a href="support.html">ติดต่อและแจ้งปัญหา</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap copy muted small">© 2026 Pocket Money Studio · App Store เป็นเครื่องหมายการค้าของ Apple Inc. · Google Play เป็นเครื่องหมายการค้าของ Google LLC</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
