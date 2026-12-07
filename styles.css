@@ -185,9 +185,9 @@ p{margin:0}
 .stores{display:grid;gap:20px;max-width:900px;margin:0 auto}
 @media (min-width:760px){.stores{grid-template-columns:1fr 1fr}}
 .store{padding:26px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.store-icon{width:72px;height:auto;border-radius:16px}
+.store-qr{width:min(180px,100%);height:auto;align-self:center;margin:auto 0 8px;image-rendering:pixelated}
 .store h3{font-size:21px}
-.store .btn{margin-top:auto}
+.store .btn{align-self:stretch;text-align:center}
 .store .fineprint{margin-top:4px}
 .collect{display:flex;justify-content:center;gap:clamp(6px,3vw,22px);margin-top:36px;flex-wrap:wrap}
 .collect img{width:clamp(40px,10vw,64px);filter:drop-shadow(0 4px 6px #55353a22)}
