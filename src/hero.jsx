@@ -86,9 +86,9 @@ export function Hero(){
    </div>
   </header>
   <div className="copy" onClick={()=>setMenu(false)}>
-   <Label>Station Galleria</Label>
+   <Label>Pocket · ตลาดริมน้ำ</Label>
    <h1 id="title">จดเรื่องเงิน<br/><em>ในเมืองของคุณ</em></h1>
-   <p>จดรายรับรายจ่ายผ่านแชตหรือสแกนสลิป<br/>แตะร้านในเมืองเพื่อดูว่าเงินไปไหน แล้วเช็กงบที่เหลือวันนี้</p>
+   <p>จดรายรับรายจ่าย สแกนสลิป เช็กงบวันนี้<br/>ชมตัวอย่างเมืองไทย จดด้วยเสียง และกระเป๋าหลายใบในรุ่นทดสอบ</p>
    <div className="badges"><Badge ios/><Badge/></div>
   </div>
   <div className="hero-bottom">

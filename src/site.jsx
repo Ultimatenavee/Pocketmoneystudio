@@ -3,8 +3,9 @@ import {Hero} from './hero.jsx'
 import {Demo,Calendar} from './demo.jsx'
 import {Icon,Label,Brand,Badge} from './ui.jsx'
 const slides=[
- ['city','เมืองของ Pocket','กาแฟหนึ่งแก้วที่ร้านอาหาร ค่ารถที่สถานีรถไฟ แต่ละจุดในเมืองทั้ง 7 แห่งเก็บรายการแยกตามหมวด แตะสถานที่ในแอปเพื่อย้อนดูว่าใช้ไปกับอะไรบ้าง'],
- ['chat','พิมพ์แชตหรือสแกนสลิป','พิมพ์หลายรายการในข้อความเดียว หรือเลือกสแกนสลิปเมื่อต้องการจดจากรูป ตรวจชื่อ ยอดเงิน และวันที่อีกครั้งก่อนบันทึก'],
+ ['city','เช้าจรดค่ำที่ตลาดริมน้ำ','ในรุ่นทดสอบ เมืองเปลี่ยนแสงตามเวลา แตะสถานีรถไฟเพื่อย้อนดูค่าเดินทาง หรือแตะตลาดริมน้ำเพื่อดูยอดช้อปปิ้ง'],
+ ['voice','พูดทีเดียว จดได้หลายรายการ','แตะไมค์แล้วพูดว่า “กาแฟห้าสิบ ข้าวหกสิบ ค่ารถสามสิบห้า” ตรวจชื่อ ยอด หมวด และกระเป๋าก่อนกดบันทึก จดด้วยเสียงภาษาไทยได้สูงสุด 20 รายการต่อครั้งในรุ่นทดสอบ'],
+ ['wallets','แยกกระเป๋า เห็นยอดรวม','รุ่นทดสอบให้ตั้งชื่อและแยกยอดเงินแต่ละใบได้ Free รวม 3 ใบ และ Premium รวม 5 ใบ นับกระเป๋าธนาคารกับเงินสดสองใบแรกด้วย เมื่อสิทธิ์หมด ยอดและประวัติยังอยู่ครบ'],
  ['records','เงินเข้า เงินออก','ดูยอดรับ ยอดจ่าย และบิลที่ยังค้างในเดือนเดียวกัน แยกดูเงินสดกับเงินในธนาคารได้ด้วยการเลือกกระเป๋า'],
  ['calendar','ปฏิทินของเดือนนี้','ย้อนดูวันที่มีรายจ่าย แล้วมองไปข้างหน้าว่าบิลไหนกำลังจะถึงกำหนด จะได้กันเงินไว้ทัน'],
  ['daily','วันนี้ใช้ได้เท่าไร','ดูงบคงเหลือวันนี้ ยอดที่จ่ายไป และค่าเฉลี่ยต่อวันหลังกันเงินสำหรับบิลกับเงินออมไว้แล้ว แตะตั๋วเพื่อดูวิธีคำนวณ']
@@ -15,12 +16,12 @@ function Gallery(){
  const [shot,title,text]=slides[i]
  return <section id="features" className="gallery wrap pair" aria-label="แกลเลอรีแอป">
   <div className="description">
-   <Label>Inside Pocket</Label>
+   <Label>ตัวอย่างรุ่นใหม่ · อยู่ระหว่างทดสอบ</Label>
    <h2>หนึ่งวันในเมืองเล็ก ๆ<br/>ของคุณ</h2>
    <div aria-live="polite" className="slide-copy" key={i}><h3>{title}</h3><p>{text}</p></div>
    <div className="pager">
     <button className="circle" aria-label="ภาพก่อนหน้า" onClick={()=>change(-1)}><Icon name="left"/></button>
-    <span>0{i+1}　/　05</span>
+    <span>0{i+1}　/　0{slides.length}</span>
     <button className="circle" aria-label="ภาพถัดไป" onClick={()=>change(1)}><Icon name="right"/></button>
    </div>
    <a href="#try" className="line-link">ลองจดรายจ่าย <Icon name="arrow" size={18}/></a>
@@ -28,7 +29,7 @@ function Gallery(){
   <figure onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{let d=e.changedTouches[0].clientX-start.current;if(Math.abs(d)>52)change(d<0?1:-1)}}>
    <span className="vertical" aria-hidden="true">POCKET MONEY STUDIO</span>
    <div className={'frame '+shot}><img key={shot} loading="lazy" src={'assets/galleria/'+shot+'.webp'} alt={'หน้า'+title+' ในแอป Pocket'}/></div>
-   <figcaption>ภาพจากแอป · ข้อมูลตัวอย่าง</figcaption>
+   <figcaption>ภาพจากรุ่นทดสอบ · ข้อมูลตัวอย่าง</figcaption>
   </figure>
  </section>
 }
@@ -53,7 +54,7 @@ function Download(){
  return <section id="download">
   <img className="station-friends" src="assets/galleria/friends.png" width="210" loading="lazy" alt=""/>
   <h2>พา Pocket ไปด้วยทุกวัน</h2>
-  <p>สแกนรหัส QR หรือแตะเพื่อดาวน์โหลด</p>
+  <p>สแกนรหัส QR หรือแตะเพื่อดาวน์โหลดรุ่นปัจจุบัน ฟีเจอร์ที่อยู่ระหว่างทดสอบจะทยอยเปิดให้ใช้ภายหลัง</p>
   <div className="stores">
    {['ios','android'].map(id=><div key={id} id={id}><img loading="lazy" src={'assets/download/'+id+'-qr.png'} alt={'QR สำหรับ '+id} width="148" height="148"/><Badge ios={id==='ios'}/><small>{id==='ios'?'iPhone และ iPad':'Android'}</small></div>)}
   </div>
