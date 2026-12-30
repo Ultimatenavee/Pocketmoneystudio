@@ -15,7 +15,7 @@ export function Icon({name,size=21}){
  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>
 }
 export function Brand(){
- return <a className="brand" href="#top"><img src="assets/app-icon.webp?v=santa" width="44" height="44" alt=""/>Pocket Money</a>
+ return <a className="brand" href="#top"><img src="assets/galleria/station.webp" width="44" height="44" alt=""/>Pocket Money</a>
 }
 export function Badge({ios}){
  return <a className="badge" href={ios?'https://apps.apple.com/th/app/pocket-money-studio/id6828222041':'https://play.google.com/store/apps/details?id=com.naveebenz.pocket'} rel="noopener">

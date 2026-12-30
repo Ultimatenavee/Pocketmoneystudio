@@ -1,10 +1,8 @@
 import {useEffect,useRef,useState} from 'react'
-import GSAP from 'gsap/dist/gsap.js'
 import {Icon,Brand,Badge,Label} from './ui.jsx'
-const {gsap}=GSAP
-const scenes={morning:'เช้า',midday:'บ่าย',evening:'เย็น',night:'กลางคืน'}
+const scenes={morning:'เช้า',evening:'เย็น',night:'กลางคืน'}
 
-const source=id=>'assets/winter/'+(id==='midday'?'morning':id)
+const source=id=>'assets/galleria/'+id
 const nav={features:'ฟีเจอร์',try:'ลองจด',calendar:'ปฏิทิน', 'how-to':'วิธีใช้'}
 
 function Town({scene,motion,visible,active,onReady,fail}){
@@ -28,45 +26,17 @@ function Town({scene,motion,visible,active,onReady,fail}){
  },[motion,visible,active,loaded,started])
  return <div ref={stage} className={'town '+scene+(loaded?' loaded':'')} aria-hidden="true">
   <div className="panorama">
-   <img src={path+'-left.png'} alt=""/>
-   <img src={path+'.png'} fetchPriority="high" alt=""/>
-   <img src={path+'-right.png'} alt=""/>
-   {loaded&&started&&<video ref={film} loop muted playsInline src={path+'.mp4'} onLoadedMetadata={e=>{e.currentTarget.currentTime=4}} poster={path+'.png'} onError={fail}/>}
+   <img src={path+'.webp'} fetchPriority="high" alt=""/>
+   {loaded&&started&&<video ref={film} loop muted playsInline src={path+'.mp4'} poster={path+'.webp'} onError={fail}/>}
   </div>
  </div>
-}
-
-function Atmosphere({moving}){
- const sky=useRef()
- useEffect(()=>{
-   const canvas=sky.current,ctx=canvas.getContext('2d')
-   let anim,t0=0
-   function draw(t){
-     if(moving)anim=requestAnimationFrame(draw)
-     if(t&&t-t0<42)return
-     t0=t
-     const w=Math.ceil(canvas.clientWidth/2),h=Math.ceil(canvas.clientHeight/2)
-     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-     ctx.clearRect(0,0,w,h)
-     for(let i=1;i<w*.28;i++){
-       const y=(i*79.12+t*(.003+i%5*.0016))%h
-       const x=(i*213.91+Math.sin(i+t*.00053)*7)%w
-       const size=i%13?1:2
-       ctx.fillStyle='rgba(255,250,225,'+(.33+.22*Math.sin(t*.001+i))+')'
-       ctx.fillRect(Math.floor(x),Math.floor(y),size,size)
-     }
-   }
-   draw(0)
-   return ()=>cancelAnimationFrame(anim)
- },[moving])
- return <canvas className="snow" aria-hidden="true" ref={sky}/>
 }
 
 export function Hero(){
  const [scene,setScene]=useState('night'),[layers,setLayers]=useState(['night'])
  const [motion,setMotion]=useState(false),[visible,setVisible]=useState(false),[calm,setCalm]=useState(false)
  const [sound,setSound]=useState(false),[menu,setMenu]=useState(false)
- const hero=useRef(),audio=useRef(),scenery=useRef(),toggle=useRef(),pending=useRef('night')
+ const hero=useRef(),audio=useRef(),toggle=useRef(),pending=useRef('night')
  function switchTo(s){
    if(s===pending.current)return
    pending.current=s
@@ -79,7 +49,8 @@ export function Hero(){
  }
  useEffect(()=>{
    const q=new URLSearchParams(location.search).get('scene')
-   if(Object.hasOwn(scenes,q))switchTo(q)
+   const h=new Date().getHours()
+   switchTo(Object.hasOwn(scenes,q)?q:h>=5&&h<16?'morning':h>=16&&h<19?'evening':'night')
    const media=matchMedia('(prefers-reduced-motion: reduce)')
    function update(){setCalm(media.matches);setMotion(!media.matches&&!navigator.connection?.saveData)}
    update()
@@ -97,23 +68,11 @@ export function Hero(){
    if(sound&&visible){document.getElementById('video-launch')?.pause();a.play().catch(e=>{if(e.name!=='AbortError')setSound(false)})}
    else a.pause()
  },[sound,visible])
- useEffect(()=>{
-   const canvas=scenery.current
-   if(!motion||!visible||!matchMedia('(pointer:fine)').matches){
-     gsap.set(canvas,{x:0,y:0});return
-   }
-   const x=gsap.quickTo(canvas,'x',{duration:1.6}),y=gsap.quickTo(canvas,'y',{duration:1.6})
-   const move=e=>{x((.5-e.clientX/innerWidth)*14);y((.5-e.clientY/innerHeight)*9)}
-   const reset=()=>{x(0);y(0)}
-   const el=hero.current
-   el.addEventListener('pointermove',move);el.addEventListener('pointerleave',reset)
-   return ()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',reset);gsap.killTweensOf(canvas)}
- },[motion,visible])
  return <section id="top" ref={hero} className={'hero '+scene} aria-labelledby="title">
-  <div ref={scenery} className="scenery">
+  <div className="scenery">
    {layers.map(s=><Town key={s+(calm?'still':'')} scene={s} active={s===scene} motion={motion} visible={visible} onReady={()=>show(s)} fail={()=>setMotion(false)}/>)}
   </div>
-  <div className="shade"/><Atmosphere moving={motion&&visible}/>
+  <div className="shade"/>
   <header onKeyDown={e=>{if(e.key==='Escape'){setMenu(false);toggle.current.focus()}}}>
    <Brand/>
    <nav className={menu?'open':''} id="navigation" aria-label="เมนูหลัก">
@@ -127,9 +86,9 @@ export function Hero(){
    </div>
   </header>
   <div className="copy" onClick={()=>setMenu(false)}>
-   <Label>Winter Edition</Label>
-   <h1 id="title">จดเรื่องเงิน<br/><em>ให้เป็นเรื่องง่าย</em></h1>
-   <p>พิมพ์รายรับรายจ่ายเหมือนแชตกับเพื่อน<br/>ให้น้อง Pocket ช่วยแยกหมวดหมู่และสรุปยอดให้</p>
+   <Label>Station Galleria</Label>
+   <h1 id="title">จดเรื่องเงิน<br/><em>ในเมืองของคุณ</em></h1>
+   <p>จดรายรับรายจ่ายผ่านแชตหรือสแกนสลิป<br/>แตะร้านในเมืองเพื่อดูว่าเงินไปไหน แล้วเช็กงบที่เหลือวันนี้</p>
    <div className="badges"><Badge ios/><Badge/></div>
   </div>
   <div className="hero-bottom">

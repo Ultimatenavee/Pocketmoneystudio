@@ -224,3 +224,17 @@ p{margin:0}
 .legal-document p,.legal-document ul,.legal-document ol{margin:.8em 0}
 .legal-document footer{border-top:1px solid var(--rule);padding-top:18px;margin-top:32px;color:var(--muted)}
 @media(max-width:840px){.legal-document{margin-inline:14px}}
+
+/* Shared station masthead for the existing policy and support pages. */
+.legal-page{background:#f5efe4;color:#192f37}
+.legal-page .legal-header{border-bottom:3px solid #edc17f;background-color:#0b1b33;background-image:linear-gradient(95deg,#081629 5%,#0c1b35ed 40%,#0c1b3580),url(assets/galleria/night.webp);background-size:cover;background-position:center 58%}
+.legal-header .wrap{padding-block:22px}
+.legal-header .brand,.legal-header nav a{color:#fff5db}
+.legal-header nav a{background:#081629bf;padding:0 12px;border-radius:20px;text-decoration:none;font-size:14px}
+.legal-header nav{gap:4px 6px}
+.legal-header nav [aria-current=page],.legal-header nav a:hover{background:#ffda90;color:#142337}
+.legal-page .legal-document{background:#fffaf0;border-radius:19px;border:1px solid #e2cfaf;overflow-wrap:anywhere}
+.legal-document h1,.legal-document h2{color:#124e46}
+@media(max-width:480px){.legal-header nav a{padding-inline:8px;font-size:13px}.legal-header .wrap{padding-block:14px}}
+
+@media(max-width:370px){.legal-document a[href^="mailto:"]{font-size:14px}}

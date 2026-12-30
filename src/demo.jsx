@@ -23,7 +23,7 @@ export function Demo(){
     <small>ทดลองได้โดยไม่ต้องสมัคร ข้อมูลอยู่แค่ในหน้านี้และหายไปเมื่อโหลดใหม่</small>
    </div>
    <div className="notebook">
-    <div className="byline"><img src="assets/app-icon.webp?v=santa" width="46" height="46" loading="lazy" alt=""/><b>น้อง Pocket</b><small>โหมดทดลอง</small></div>
+    <div className="byline"><img src="assets/galleria/station.webp" width="46" height="46" loading="lazy" alt=""/><b>น้อง Pocket</b><small>โหมดทดลอง</small></div>
     {!done&&<form className="chat" onSubmit={e=>{e.preventDefault();split(text)}}>
      <input aria-label="ลองพิมพ์รายจ่าย" value={text} autoComplete="off" maxLength={120} placeholder="กาแฟ 55 รถไฟ 40" onChange={e=>{setText(e.target.value);setRows([]);setError(false)}}/>
      <button className="circle" aria-label="แยกรายจ่าย"><Icon name="arrow"/></button>
