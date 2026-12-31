@@ -347,3 +347,20 @@ footer small{display:block;border-top:1px solid #ffffff26;padding-top:24px;font-
  .stops img{width:42px;height:36px}
  .stops button{gap:8px;font-size:13px}
 }
+
+/* Pocket Tales series */
+.tales-nav,.see-tales{color:#ffda99}
+.hero .series-link{margin-left:22px}
+.see-tales{display:inline-flex;align-items:center;gap:11px;margin-top:16px;font-size:15px}
+.see-tales img{image-rendering:pixelated}
+.see-tales:hover{color:#fff}
+@media(min-width:871px) and (max-width:1130px){
+ header nav{gap:15px;font-size:14px}
+ header .brand{font-size:20px;gap:7px}
+ header .primary{padding-inline:14px;font-size:14px}
+ header .actions{gap:7px}
+}
+@media(max-width:365px){
+ .hero .series-link{margin-left:12px}
+ .hero .film-link{font-size:12px;gap:4px}
+}

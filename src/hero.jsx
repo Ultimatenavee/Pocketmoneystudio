@@ -79,6 +79,7 @@ export function Hero(){
    <Brand/>
    <nav className={menu?'open':''} id="navigation" aria-label="เมนูหลัก">
     {Object.entries(nav).map(([id,title])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)}>{title}</a>)}
+    <a href="/tales/" className="tales-nav">Pocket Tales</a>
    </nav>
    <div className="actions">
     <audio ref={audio} preload="none" loop src="assets/winter/winter.mp3"/>
@@ -91,7 +92,8 @@ export function Hero(){
    <Label>Pocket · ตลาดริมน้ำ</Label>
    <h1 id="title">จดเรื่องเงิน<br/><em>ในเมืองของคุณ</em></h1>
    <p>จดรายรับรายจ่าย สแกนสลิป เช็กงบวันนี้</p>
-   <a className="film-link" href="#how-to"><Icon name="play" size={17}/>ชมคลิปสองเมืองใน 60 วินาที</a>
+   <a className="film-link" href="#how-to"><Icon name="play" size={17}/>สองเมืองใน 60 วินาที</a>
+   <a className="film-link series-link" href="/tales/">Pocket Tales <Icon name="arrow" size={15}/></a>
    <div className="badges"><Badge ios/><Badge/></div>
   </div>
   <div className="hero-bottom">

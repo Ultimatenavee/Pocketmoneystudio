@@ -54,6 +54,7 @@ export function Showcase(){
       <span>{title}</span><Icon name={playing&&active===i?'pause':'play'} size={18}/>
      </button>)}
     <p className="film-note">ภาพจากโหมดตัวอย่างของรุ่นที่กำลังพัฒนา<br/>ภาพและฟีเจอร์อาจต่างจากรุ่นที่ดาวน์โหลดได้</p>
+    <a className="see-tales" href="/tales/"><img src="assets/galleria/friends.png" width="68" height="34" loading="lazy" alt=""/>ดู Pocket Tales ทั้ง 10 ตอน <Icon name="arrow" size={18}/></a>
    </div>
   </div>
  </section>
