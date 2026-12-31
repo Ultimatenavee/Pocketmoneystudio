@@ -120,9 +120,9 @@ em{font-style:normal;color:var(--accent)}
 /* Paper sections */
 body{background:var(--paper) url("data:image/svg+xml,%3Csvg viewBox='0 0 190 190' xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.055' d='M0 0h190v190H0z'/%3E%3C/svg%3E")}
 .wrap{width:min(1120px,88vw);margin-inline:auto}
-.pair,.tutorial,#download{padding-block:clamp(80px,9vw,160px)}
+.pair,#download{padding-block:clamp(80px,9vw,160px)}
 .pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:min(8vw,115px)}
-.pair>div,.film>*{min-width:0}
+.pair>div{min-width:0}
 .pair p,#download p{color:#60574d;font-size:17px;max-width:45ch;line-height:1.95}
 small,figcaption{font-size:13px;color:#726657;line-height:1.7}
 .gallery .description{order:2}
@@ -137,7 +137,7 @@ figcaption{padding-top:24px}
 .slide-copy{margin-top:36px;min-height:166px;animation:appear .6s ease-out}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}}
 h3{font-size:26px;margin-bottom:12px;color:var(--moss)}
-.pager,.summary,.byline,.chat,.samples,.stores,.film button,.entry{display:flex;align-items:center;gap:12px}
+.pager,.summary,.byline,.chat,.samples,.stores,.entry{display:flex;align-items:center;gap:12px}
 .pager{gap:22px;margin:23px 0 32px}
 .pager span{font-size:13px;color:#6c5e4f;letter-spacing:.1em}
 .pager .circle{border-color:#99876f;background:none}
@@ -178,15 +178,6 @@ h3{font-size:26px;margin-bottom:12px;color:var(--moss)}
 .marked{background:#f2e9d7}
 .marked:after{content:'';position:absolute;width:5px;height:5px;left:calc(50% - 2.5px);bottom:10%;background:#b78234;border-radius:50%}
 .marked[aria-pressed=true]:after{background:#ffdf92}
-.tutorial{background:var(--blue);color:var(--cream)}
-.tutorial .label{color:#ffda9b}
-.tutorial small{color:#c3c7d1}
-.film{display:grid;grid-template-columns:2.3fr 1fr;gap:6%;margin:42px 0 18px;align-items:center}
-.film video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
-.film button{width:100%;padding:12px 0;gap:20px;border-bottom:1px solid #ffffff30}
-.film button small{color:#eac68e;font-variant-numeric:tabular-nums}
-.film button:hover{color:#ffd897}
-.film button svg{margin-left:auto}
 #download{text-align:center;padding-inline:4vw}
 #download p,.station-friends{margin:auto}
 .station-friends{display:block;image-rendering:pixelated;margin-bottom:20px}
@@ -204,15 +195,13 @@ footer small{display:block;border-top:1px solid #ffffff26;padding-top:24px;font-
  .pair{gap:5vw}
  .wrap{width:90vw}
  .footer-grid{grid-template-columns:1fr 1fr;gap:38px}
- .film{grid-template-columns:1.8fr 1fr;gap:4%}
- .film button{font-size:14px;padding:9px 0}
  .gallery .vertical{display:none}
  .frame{width:min(76%,250px)}
 }
 @media(max-width:740px){
- .pair,.film,.footer-grid{grid-template-columns:1fr;gap:38px}
+ .pair,.footer-grid{grid-template-columns:1fr;gap:38px}
  .wrap{width:min(88vw,500px)}
- .pair,.tutorial,#download{padding-block:70px}
+ .pair,#download{padding-block:70px}
  .gallery .description{order:0}
  .gallery figure{width:min(94%,370px);margin:auto}
  .frame{width:62%;border-radius:26px}
@@ -226,8 +215,6 @@ footer small{display:block;border-top:1px solid #ffffff26;padding-top:24px;font-
  .month strong{font-size:19px}
  .days button{font-size:14px}
  .selected .summary{font-size:15px}
- .film{gap:15px;margin-top:24px}
- .film button{padding:11px 0}
  footer{padding-top:40px}
  .footer-grid{gap:28px}
  .gallery .line-link{margin-top:22px}
@@ -301,4 +288,62 @@ footer small{display:block;border-top:1px solid #ffffff26;padding-top:24px;font-
 }
 @media(max-width:365px){
  .hero .times button{padding-inline:8px;gap:4px;font-size:13px}
+}
+/* Two Cities · vertical film */
+.film-link{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-weight:600;font-size:clamp(14px,1.1vw,17px);border-bottom:1px solid #efcd937a;min-height:36px}
+.film-link svg,.stops svg{fill:currentColor}
+.film-link:hover{color:white;border-color:currentColor}
+.showcase{color:var(--cream);background:var(--blue);position:relative;isolation:isolate;padding:clamp(44px,7svh,90px) 0}
+.showcase:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07132925,#071329ba 48%,#071329eb),linear-gradient(#081428ab,transparent 26%,#0612278c 76%,#081428),url(video/two-cities/aurora.webp) center 70%/cover;image-rendering:pixelated}
+.cinema{display:grid;grid-template-columns:min(37vw,46svh,425px) minmax(0,485px);column-gap:clamp(50px,7vw,120px);grid-template-areas:"screen intro" "screen stops";align-items:center;justify-content:center}
+.synopsis{grid-area:intro;align-self:end}
+.synopsis .label,.synopsis h2 span{color:#ffda99}
+.synopsis h2{font-size:clamp(31px,3.2vw,42px);margin:14px 0 8px;line-height:1.45}
+.synopsis h2 span{white-space:nowrap}
+.synopsis p{color:#eee9e1;max-width:30em;text-wrap:balance}
+.screen{grid-area:screen;position:relative;box-shadow:0 20px 55px #02071588,0 0 0 1px #f7d29488,0 0 0 7px #08152b99;border-radius:16px}
+.screen video{width:100%;height:auto;aspect-ratio:9/16;border-radius:inherit;background:#040a14;object-fit:contain}
+.film-error{position:absolute;top:40%;left:0;width:100%;padding:16px;background:var(--blue);text-align:center}
+.film-error a{display:block;color:#ffda99;text-decoration:underline}
+.stops{grid-area:stops;align-self:start;margin-top:26px}
+.film-meta,.stops button{display:flex;align-items:center;border-bottom:1px solid #ffffff29}
+.film-meta{justify-content:space-between;padding-bottom:9px}
+.film-meta span,.stops small{font:550 13px/1.4 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.03em;color:#f4cd89}
+.stops button{width:100%;gap:clamp(10px,1.25vw,21px);padding:10px 0;text-align:left;line-height:1.45}
+.stops img{width:74px;height:46px;object-fit:cover;object-position:50% 58%;border-radius:5px}
+.stops button:last-of-type img{object-position:50% 46%}
+.stops svg{margin-left:auto;color:#ffda99}
+.stops button:hover,.stops button[aria-current=true]{color:#ffda99;background:#ffd5990c}
+.stops button[aria-current=true] img{outline:2px solid #ffcf7e;outline-offset:2px}
+.film-note{color:#c2cbd7;margin-top:18px;font-size:13px}
+@media(min-width:741px) and (max-width:960px){
+ .cinema{column-gap:5vw}
+ .stops img{width:55px;height:39px}
+ .stops button,.synopsis p{font-size:14px}
+}
+@media(max-width:740px){
+ .showcase{padding:40px 0}
+ .showcase:before{background:linear-gradient(#081428eb,#08142873 42%,#081428 70%),url(video/two-cities/aurora.webp) center top/cover}
+ .cinema{grid-template-areas:"intro" "screen" "stops";grid-template-columns:100%;row-gap:24px}
+ .synopsis{text-align:center}
+ .synopsis .label{justify-content:center;font-size:11px}
+ .synopsis .label:after{display:none}
+ .synopsis h2{font-size:clamp(25px,7.5vw,36px);margin:10px 0 4px}
+ .synopsis p{font-size:14px;margin:auto}
+ .screen{width:min(100%,40svh,375px);justify-self:center}
+ .stops{margin-top:0}
+ .stops button{font-size:14px;gap:10px}
+ .stops img{width:54px;height:40px}
+ .stops small{font-size:12px}
+ .film-note{text-align:center;font-size:12px}
+ .film-link{font-size:13px;min-height:30px}
+}
+@media(max-height:650px) and (max-width:740px){
+ .showcase{padding-top:20px}
+ .cinema{row-gap:14px}
+ .screen{width:min(100%,36svh)}
+}
+@media(max-width:365px){
+ .stops img{width:42px;height:36px}
+ .stops button{gap:8px;font-size:13px}
 }

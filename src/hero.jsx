@@ -3,7 +3,7 @@ import {Icon,Brand,Badge,Label} from './ui.jsx'
 const scenes={morning:'เช้า',evening:'เย็น',night:'กลางคืน'}
 
 const source=id=>'assets/galleria/'+id
-const nav={features:'ฟีเจอร์',try:'ลองจด',calendar:'ปฏิทิน', 'how-to':'วิธีใช้'}
+const nav={features:'ฟีเจอร์',try:'ลองจด',calendar:'ปฏิทิน', 'how-to':'ชมคลิป'}
 
 function Town({scene,motion,visible,active,onReady,fail}){
  const stage=useRef(),film=useRef(),[loaded,setLoaded]=useState(false)
@@ -55,7 +55,9 @@ export function Hero(){
    function update(){setCalm(media.matches);setMotion(!media.matches&&!navigator.connection?.saveData)}
    update()
    media.addEventListener('change',update)
-   let inView=true
+   // A direct film link should not start the large animated city behind it.
+   if(location.hash==='#how-to')document.getElementById('how-to')?.scrollIntoView({behavior:'instant'})
+   let inView=false
    const view=()=>setVisible(inView&&!document.hidden)
    const observer=new IntersectionObserver(([e])=>{inView=e.isIntersecting;view()})
    observer.observe(hero.current)
@@ -70,7 +72,7 @@ export function Hero(){
  },[sound,visible])
  return <section id="top" ref={hero} className={'hero '+scene} aria-labelledby="title">
   <div className="scenery">
-   {layers.map(s=><Town key={s+(calm?'still':'')} scene={s} active={s===scene} motion={motion} visible={visible} onReady={()=>show(s)} fail={()=>setMotion(false)}/>)}
+   {layers.map(s=><Town key={s+(calm?'still':'')} scene={s} active={s===scene&&s===pending.current} motion={motion} visible={visible} onReady={()=>show(s)} fail={()=>setMotion(false)}/>)}
   </div>
   <div className="shade"/>
   <header onKeyDown={e=>{if(e.key==='Escape'){setMenu(false);toggle.current.focus()}}}>
@@ -88,7 +90,8 @@ export function Hero(){
   <div className="copy" onClick={()=>setMenu(false)}>
    <Label>Pocket · ตลาดริมน้ำ</Label>
    <h1 id="title">จดเรื่องเงิน<br/><em>ในเมืองของคุณ</em></h1>
-   <p>จดรายรับรายจ่าย สแกนสลิป เช็กงบวันนี้<br/>ชมตัวอย่างเมืองไทย จดด้วยเสียง และกระเป๋าหลายใบในรุ่นทดสอบ</p>
+   <p>จดรายรับรายจ่าย สแกนสลิป เช็กงบวันนี้</p>
+   <a className="film-link" href="#how-to"><Icon name="play" size={17}/>ชมคลิปสองเมืองใน 60 วินาที</a>
    <div className="badges"><Badge ios/><Badge/></div>
   </div>
   <div className="hero-bottom">

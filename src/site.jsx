@@ -1,3 +1,4 @@
+import {Showcase} from './showcase.jsx'
 import {useRef,useState} from 'react'
 import {Hero} from './hero.jsx'
 import {Demo,Calendar} from './demo.jsx'
@@ -33,23 +34,6 @@ function Gallery(){
   </figure>
  </section>
 }
-const chapters=[['จดเหมือนแชต',10],['สแกนสลิป',16],['ปฏิทิน',20],['บิล',30],['งบประมาณ',40],['ลองก่อนตัดสินใจ',50],['ข้อมูลของคุณ',65]]
-function Tutorial(){
- const video=useRef()
- function go(t){
-  const v=video.current
-  v.currentTime=t
-  v.play().catch(()=>{})
- }
- return <section id="how-to" className="tutorial"><div className="wrap">
-  <Label>Getting started</Label><h2>รู้จัก Pocket ใน 75 วินาที</h2>
-  <div className="film">
-   <video id="video-launch" ref={video} poster="video/pocket-launch-poster.webp" preload="none" controls playsInline src="video/pocket-launch.mp4" aria-label="วิธีใช้ Pocket Money"/>
-   <div className="chapters">{chapters.map(([label,t])=><button key={t} onClick={()=>go(t)}><small>{t>=60?'01':'00'}:{String(t%60).padStart(2,'0')}</small>{label}<Icon name="play" size={16}/></button>)}</div>
-  </div>
-  <small>คลิปแนะนำจากเวอร์ชันก่อน หน้าตาบางส่วนอาจต่างจากเวอร์ชันที่คุณใช้</small>
- </div></section>
-}
 function Download(){
  return <section id="download">
   <img className="station-friends" src="assets/galleria/friends.png" width="210" loading="lazy" alt=""/>
@@ -71,6 +55,6 @@ function Footer(){
  </div></footer>
 }
 export function Site(){
- return <><a className="skip" href="#features">ข้ามไปเนื้อหา</a><main id="main"><Hero/><Gallery/><Demo/><Calendar/><Tutorial/><Download/></main><Footer/></>
+ return <><a className="skip" href="#features">ข้ามไปเนื้อหา</a><main id="main"><Hero/><Gallery/><Demo/><Calendar/><Showcase/><Download/></main><Footer/></>
 }
 
